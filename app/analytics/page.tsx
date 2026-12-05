@@ -34,6 +34,7 @@ export default async function AnalyticsPage() {
     supabase.from("mega_subjects").select("id, name").is("archived_at", null).limit(1000),
     supabase.from("mini_subjects").select("id, name, mega_subject_id").is("archived_at", null).order("name").limit(1000),
   ]);
+  const {count:practiceCount,error:practiceError}=await supabase.from("practice_logs").select("id",{count:"exact",head:true}).is("undone_at",null);
   const analytics = data as Analytics | null;
   const loadError = analyticsError || megaError || miniError || !analytics;
   const activeMegaIds = new Set((megas ?? []).map((mega) => mega.id));
@@ -53,16 +54,12 @@ export default async function AnalyticsPage() {
   return <main className="mx-auto min-h-screen w-full max-w-6xl px-5 py-8 sm:px-8">
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5">
       <Link className="text-sm font-semibold tracking-[0.2em] text-emerald-800" href="/">BACKROOM</Link>
-      <nav aria-label="Primary" className="flex gap-4 text-sm">
-        <Link className="underline" href="/review">Review</Link>
-        <Link className="underline" href="/history">History</Link>
-        <Link className="underline" href="/graph">Graph</Link>
-        <Link className="underline" href="/">Library</Link>
-      </nav>
+
     </header>
     <p className="mt-10 text-sm font-medium tracking-wide text-emerald-800">LEARNING ANALYTICS</p>
     <h1 className="mt-2 text-4xl font-semibold">Your review progress</h1>
 
+    <p className="mt-4">{practiceError ? "Practice statistics unavailable" : `${practiceCount ?? 0} practice answers (all time)`}. Practice is excluded from all scheduled review charts below.</p>
     {loadError ? <p className="mt-6 rounded-lg bg-red-50 p-4 text-red-800" role="alert">Analytics could not be loaded. Refresh to try again.</p> : <>
       <section className="mt-8 rounded-xl border border-zinc-200 bg-white p-5 sm:p-7" aria-labelledby="activity-heading">
         <div className="flex flex-wrap items-end justify-between gap-2">
