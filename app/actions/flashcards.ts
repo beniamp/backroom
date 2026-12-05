@@ -15,7 +15,7 @@ async function authenticatedClient() {
 }
 
 function showError(message: string): never {
-  redirect(`/?error=${encodeURIComponent(message)}`);
+  redirect(`/library?error=${encodeURIComponent(message)}`);
 }
 
 async function activeTopic(supabase: Awaited<ReturnType<typeof createClient>>, id: string) {
@@ -68,7 +68,7 @@ export async function saveFlashcard(formData: FormData) {
   }
 
   if (hasError) showError("Could not save that flashcard.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function archiveFlashcard(formData: FormData) {
@@ -78,7 +78,7 @@ export async function archiveFlashcard(formData: FormData) {
   const { supabase } = await authenticatedClient();
   const { error } = await supabase.from("flashcards").update({ archived_at: new Date().toISOString() }).eq("id", id);
   if (error) showError("Could not archive that flashcard.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function restoreFlashcard(formData: FormData) {
@@ -91,5 +91,5 @@ export async function restoreFlashcard(formData: FormData) {
 
   const { error } = await supabase.from("flashcards").update({ archived_at: null }).eq("id", id);
   if (error) showError("Could not restore that flashcard.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }

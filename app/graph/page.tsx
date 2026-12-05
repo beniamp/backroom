@@ -31,11 +31,7 @@ export default async function GraphPage() {
   return <main className="mx-auto min-h-screen w-full max-w-6xl px-5 py-8 sm:px-8">
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5">
       <Link className="text-sm font-semibold tracking-[0.2em] text-emerald-800" href="/">BACKROOM</Link>
-      <nav aria-label="Primary" className="flex flex-wrap gap-4 text-sm">
-        <Link className="underline" href="/analytics">Analytics</Link>
-        <Link className="underline" href="/history">History</Link>
-        <Link className="underline" href="/">Library</Link>
-      </nav>
+
     </header>
     <p className="mt-10 text-sm font-medium tracking-wide text-emerald-800">KNOWLEDGE GRAPH</p>
     <h1 className="mt-2 text-4xl font-semibold">Explore topic connections</h1>

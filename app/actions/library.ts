@@ -15,7 +15,7 @@ async function authenticatedClient() {
 }
 
 function showError(message: string): never {
-  redirect(`/?error=${encodeURIComponent(message)}`);
+  redirect(`/library?error=${encodeURIComponent(message)}`);
 }
 
 async function activeMegaSubject(supabase: Awaited<ReturnType<typeof createClient>>, id: string) {
@@ -43,7 +43,7 @@ export async function saveMegaSubject(formData: FormData) {
     : await supabase.from("mega_subjects").insert({ name, color });
 
   if (error) showError("Could not save that mega-subject.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function archiveMegaSubject(formData: FormData) {
@@ -53,7 +53,7 @@ export async function archiveMegaSubject(formData: FormData) {
   const supabase = await authenticatedClient();
   const { error } = await supabase.from("mega_subjects").update({ archived_at: new Date().toISOString() }).eq("id", id);
   if (error) showError("Could not archive that mega-subject.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function restoreMegaSubject(formData: FormData) {
@@ -63,7 +63,7 @@ export async function restoreMegaSubject(formData: FormData) {
   const supabase = await authenticatedClient();
   const { error } = await supabase.from("mega_subjects").update({ archived_at: null }).eq("id", id);
   if (error) showError("Could not restore that mega-subject.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function saveMiniSubject(formData: FormData) {
@@ -88,7 +88,7 @@ export async function saveMiniSubject(formData: FormData) {
     : await supabase.from("mini_subjects").insert(values);
 
   if (error) showError("Could not save that mini-subject.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function archiveMiniSubject(formData: FormData) {
@@ -98,7 +98,7 @@ export async function archiveMiniSubject(formData: FormData) {
   const supabase = await authenticatedClient();
   const { error } = await supabase.from("mini_subjects").update({ archived_at: new Date().toISOString() }).eq("id", id);
   if (error) showError("Could not archive that mini-subject.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function restoreMiniSubject(formData: FormData) {
@@ -110,7 +110,7 @@ export async function restoreMiniSubject(formData: FormData) {
   if (!topic || !await activeMegaSubject(supabase, topic.mega_subject_id)) showError("Restore its mega-subject before restoring this topic.");
   const { error } = await supabase.from("mini_subjects").update({ archived_at: null }).eq("id", id);
   if (error) showError("Could not restore that mini-subject.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function addRelationship(formData: FormData) {
@@ -137,7 +137,7 @@ export async function addRelationship(formData: FormData) {
   });
 
   if (error) showError("Could not add that link. It may already exist.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }
 
 export async function removeRelationship(formData: FormData) {
@@ -147,5 +147,5 @@ export async function removeRelationship(formData: FormData) {
   const supabase = await authenticatedClient();
   const { error } = await supabase.from("topic_relationships").delete().eq("id", id);
   if (error) showError("Could not remove that link.");
-  revalidatePath("/");
+  revalidatePath("/"); revalidatePath("/library");
 }

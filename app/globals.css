@@ -22,3 +22,9 @@ body {
   outline: 3px solid #047857;
   outline-offset: 3px;
 }
+
+button, summary { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .55; }
+input:not([type="hidden"]):not([type="checkbox"]):not([type="color"]), select, textarea { max-width: 100%; border: 1px solid #d4d4d8; border-radius: .4rem; padding: .5rem; }
+button { padding: .5rem .75rem; border-radius: .4rem; }
+button:hover { background-color: #ecfdf5; }
